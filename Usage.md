@@ -204,14 +204,20 @@ class DogPool(Pool):
 
 
 dog_pool = DogPool()
-print(dog_pool.pool_size)  # 2
 
 dog_one = dog_pool.acquire()
 dog_two = dog_pool.acquire()
+dog_two.sound = 'meow'
+
+dog_pool.release(dog_one)
 dog_three = dog_pool.acquire()
 
+dog_pool.release(dog_two)
+dog_four = dog_pool.acquire()
+
+assert id(dog_one) == id(dog_three)
+assert id(dog_two) == id(dog_four)
 assert dog_one.sound == dog_two.sound
-assert dog_two.sound == dog_three.sound
-assert id(dog_one) != id(dog_two)
-assert id(dog_two) != id(dog_three)
+assert dog_three.sound == dog_four.sound
+assert dog_one.sound == dog_four.sound
 ```
