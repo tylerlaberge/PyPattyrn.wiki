@@ -65,3 +65,41 @@ home_director.construct()  # Construct the flat.
 house = home_director.get_constructed_object()  # Get the constructed flat.
 print(repr(house))    #Floor: More than one | Size: Small
 ```
+
+<h3>Factor Pattern Usage</h3>
+
+```python
+from pypatterns.creational.factory import Factory
+
+
+class Cat(object):
+
+    def speak(self):
+        print('meow')
+
+
+class Dog(object):
+
+    def speak(self):
+        print('woof')
+
+
+class AnimalFactory(Factory):  # A factory class for creating animals.
+
+    def create(self, animal_type):  # Implement the abstract create method.
+        if animal_type == 'cat':
+            return Cat()
+        elif animal_type == 'dog':
+            return Dog()
+        else:
+            return None
+
+
+animal_factory = AnimalFactory()
+
+cat = animal_factory.create('cat')
+dog = animal_factory.create('dog')
+
+cat.speak()  # 'meow'
+dog.speak()  # 'woof'
+```
