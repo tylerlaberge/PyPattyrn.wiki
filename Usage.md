@@ -1,3 +1,5 @@
+<h1>Creational Patterns</h1>
+
 <h3>Builder Pattern Usage</h3>
 
 ```python
@@ -66,7 +68,7 @@ house = home_director.get_constructed_object()  # Get the constructed flat.
 print(repr(house))    #Floor: More than one | Size: Small
 ```
 
-<h3>Factor Pattern Usage</h3>
+<h3>Factory Pattern Usage</h3>
 
 ```python
 from pypatterns.creational.factory import Factory
@@ -182,4 +184,34 @@ cat.speak()  # 'meow'
 dog.speak()  # 'woof'
 ant.march()  # 'march'
 fly.fly()  # 'fly'
+```
+
+<h3>Object Pool Pattern Usage</h3>
+
+```python
+from pypatterns.creational.pool import Reusable, Pool
+
+
+class Dog(Reusable):
+    def __init__(self, sound):
+        self.sound = sound
+        super().__init__()
+
+
+class DogPool(Pool):
+    def __init__(self):
+        super().__init__(Dog, 'woof')
+
+
+dog_pool = DogPool()
+print(dog_pool.pool_size)  # 2
+
+dog_one = dog_pool.acquire()
+dog_two = dog_pool.acquire()
+dog_three = dog_pool.acquire()
+
+assert dog_one.sound == dog_two.sound
+assert dog_two.sound == dog_three.sound
+assert id(dog_one) != id(dog_two)
+assert id(dog_two) != id(dog_three)
 ```
