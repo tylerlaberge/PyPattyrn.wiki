@@ -1,0 +1,67 @@
+<h3>Builder Pattern Usage</h3>
+
+```python
+from pypatterns.creational.builder import Builder, Director
+
+
+class Building(object):  # The object being constructed.
+
+    def __init__(self):
+        self.floor = None
+        self.size = None
+
+    def __repr__(self):
+        return 'Floor: {0.floor} | Size: {0.size}'.format(self)
+
+
+class HomeBuilder(Builder):  # A base Builder class for constructing homes.
+
+    def __init__(self):
+        super().__init__(Building())  # Initialize the Builder class with a Building instance.
+        self._register('floor', self._build_floor)  # Register the keyword 'floor' with the _build_floor method.
+        self._register('size', self._build_size)  # Register the keyword 'size' with the _build_size method.
+
+    def _build_floor(self):
+        pass
+
+    def _build_size(self):
+        pass
+
+
+class HouseBuilder(HomeBuilder):  # A concrete HomeBuilder class for constructing houses
+
+    def _build_floor(self):
+        self.constructed_object.floor = 'One'  # Alter the Building's floor attribute.
+
+    def _build_size(self):
+        self.constructed_object.size = 'Big'  # Alter the Building's size attribute.
+
+
+class FlatBuilder(HomeBuilder):  # A concrete HomeBuilder class for constructing flats
+
+    def _build_floor(self):
+        self.constructed_object.floor = 'More than one'  # Alter the Building's floor attribute.
+
+    def _build_size(self):
+        self.constructed_object.size = 'Small'  # Alter the Building's size attribute.
+
+
+class HomeDirector(Director):  # A Director class for managing home construction.
+
+    def construct(self):
+        self.builder.build('floor')  # Build the floor part of the Building by using the keyword 'floor'
+        self.builder.build('size')  # Build the size part of the Building by using the keyword 'size'
+
+
+home_director = HomeDirector()
+
+home_director.builder = HouseBuilder()  # Use the house builder.
+home_director.construct()  # Construct the house.
+house = home_director.get_constructed_object()  # Get the constructed house.
+print(repr(house))    #Floor: One | Size: Big
+    
+home_director.builder = FlatBuilder()  # Use the flat builder.
+home_director.construct()  # Construct the flat.
+house = home_director.get_constructed_object()  # Get the constructed flat.
+print(repr(house))    #Floor: More than one | Size: Small
+```
