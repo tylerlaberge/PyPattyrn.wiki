@@ -103,3 +103,83 @@ dog = animal_factory.create('dog')
 cat.speak()  # 'meow'
 dog.speak()  # 'woof'
 ```
+
+<h3>Abstract Factory Pattern Usage</h3>
+
+```python
+from pypatterns.creational.factory import Factory, AbstractFactory
+
+
+class Cat(object):
+
+    def speak(self):
+        print('meow')
+
+
+class Dog(object):
+
+    def speak(self):
+        print('woof')
+
+
+class Ant(object):
+
+    def march(self):
+        print('march')
+
+
+class Fly(object):
+
+    def fly(self):
+        print('fly')
+
+
+class AnimalFactory(Factory):  # A factory class for creating animals.
+
+    def create(self, animal_type):  # Implement the abstract create method.
+        if animal_type == 'cat':
+            return Cat()
+        elif animal_type == 'dog':
+            return Dog()
+        else:
+            return None
+
+
+class InsectFactory(Factory):  # A factory class for creating insects.
+
+    def create(self, insect_type):  # Implement the abstract create method.
+        if insect_type == 'ant':
+            return Ant()
+        elif insect_type == 'fly':
+            return Fly()
+        else:
+            return None
+
+
+class CreatureFactory(AbstractFactory):  # A Factory class for creating creatures.
+
+    def __init__(self):
+        super().__init__()
+        self._register('insect_factory', InsectFactory())  # Register an InsectFactory with a keyword.
+        self._register('animal_factory', AnimalFactory())  # Register an AnimalFactory with a keyword.
+
+    def create(self, creature_type):  # Implement the Abstract create method.
+        if creature_type == 'cat' or creature_type == 'dog':
+            return self._factories['animal_factory'].create(creature_type)  # Use the AnimalFactory
+        elif creature_type == 'ant' or creature_type == 'fly':
+            return self._factories['insect_factory'].create(creature_type)  # Use the InsectFactory
+        else:
+            return None
+
+creature_factory = CreatureFactory()
+
+cat = creature_factory.create('cat')
+dog = creature_factory.create('dog')
+ant = creature_factory.create('ant')
+fly = creature_factory.create('fly')
+
+cat.speak()  # 'meow'
+dog.speak()  # 'woof'
+ant.march()  # 'march'
+fly.fly()  # 'fly'
+```
