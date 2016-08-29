@@ -1,4 +1,4 @@
-<h3>Chain of Responsibility</h3>
+<h3>Chain of Responsibility Pattern Usage</h3>
 
 ```python
 from pypatterns.behavioral.chain import Chain, ChainLink
