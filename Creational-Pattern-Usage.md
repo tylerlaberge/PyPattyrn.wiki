@@ -1,5 +1,3 @@
-<h1>Creational Patterns</h1>
-
 <h3>Builder Pattern Usage</h3>
 
 ```python
