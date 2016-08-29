@@ -55,3 +55,57 @@ assert "Handled in chain link two" == chain.handle("handle_two")
 assert "Handled in chain link three" == chain.handle("handle_three")
 assert "Fail" == chain.handle('handle_four')
 ```
+
+<h3>Command Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.command import Receiver, Command, Invoker
+
+
+class Thermostat(Receiver):
+
+    def raise_temp(self, amount):
+        return "Temperature raised by {0} degrees".format(amount)
+
+    def lower_temp(self, amount):
+        return "Temperature lowered by {0} degrees".format(amount)
+
+
+class RaiseTempCommand(Command):
+
+    def __init__(self, receiver, amount=5):
+        super().__init__(receiver)
+        self.amount = amount
+
+    def execute(self):
+        return self._receiver.action('raise_temp', self.amount)
+
+    def unexecute(self):
+        return self._receiver.action('lower_temp', self.amount)
+
+
+class LowerTempCommand(Command):
+ 
+   def __init__(self, receiver, amount=5):
+        super().__init__(receiver)
+        self.amount = amount
+
+    def execute(self):
+        return self._receiver.action('lower_temp', self.amount)
+
+    def unexecute(self):
+        return self._receiver.action('raise_temp', self.amount)
+
+
+class Worker(Invoker):
+    def __init__(self):
+        super().__init__([LowerTempCommand, RaiseTempCommand])
+
+
+thermostat = Thermostat()
+worker = Worker()
+
+assert "Temperature lowered by 5 degrees" == worker.execute(LowerTempCommand(thermostat))
+assert "Temperature raised by 5 degrees" == worker.execute(RaiseTempCommand(thermostat))
+assert "Temperature lowered by 5 degrees" == worker.undo()
+```
