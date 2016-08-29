@@ -221,3 +221,40 @@ assert dog_one.sound == dog_two.sound
 assert dog_three.sound == dog_four.sound
 assert dog_one.sound == dog_four.sound
 ```
+
+<h3>Prototype Pattern Usage</h3>
+
+```python
+from pypatterns.creational.prototype import Prototype
+
+
+class Point(Prototype):
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def move(self, x, y):
+        self.x += x
+        self.y += y
+
+
+point_one = Point(15, 15)
+point_two = point_one.prototype(z=20)
+point_three = point_two.prototype()
+
+assert point_one.x == point_two.x
+assert point_one.y == point_two.y
+assert not hasattr(point_one, 'z')
+assert hasattr(point_two, 'z')
+assert point_two.z == 20
+assert point_three.__dict__ == point_two.__dict__
+
+from math import sqrt
+def distance_to(this, other):
+    return sqrt((this.x - other.x) ** 2 + (this.y - other.y) ** 2)
+
+point_four = point_three.prototype(distance_to=distance_to)
+
+assert hasattr(point_four, 'distance_to')
+assert point_four.distance_to(point_three) == 0
+```
