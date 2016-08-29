@@ -258,3 +258,34 @@ point_four = point_three.prototype(distance_to=distance_to)
 assert hasattr(point_four, 'distance_to')
 assert point_four.distance_to(point_three) == 0
 ```
+
+<h3>Singleton Pattern Usage</h3>
+
+```python
+from pypatterns.creational.singleton import Singleton
+
+
+class DummySingletonOne(object, metaclass=Singleton):
+
+    def __init__(self):
+        pass
+
+
+class DummySingletonTwo(object, metaclass=Singleton):
+
+    def __init__(self):
+        pass
+
+
+dummy_class_one_instance_one = DummySingletonOne()
+dummy_class_one_instance_two = DummySingletonOne()
+
+dummy_class_two_instance_one = DummySingletonTwo()
+dummy_class_two_instance_two = DummySingletonTwo()
+
+assert id(dummy_class_one_instance_one) == id(dummy_class_one_instance_two)
+assert id(dummy_class_two_instance_one) == id(dummy_class_two_instance_two)
+
+assert id(dummy_class_one_instance_one) != id(dummy_class_two_instance_one)
+assert id(dummy_class_one_instance_two) != id(dummy_class_two_instance_two)
+```
