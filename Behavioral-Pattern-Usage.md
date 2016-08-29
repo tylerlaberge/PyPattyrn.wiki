@@ -109,3 +109,34 @@ assert "Temperature lowered by 5 degrees" == worker.execute(LowerTempCommand(the
 assert "Temperature raised by 5 degrees" == worker.execute(RaiseTempCommand(thermostat))
 assert "Temperature lowered by 5 degrees" == worker.undo()
 ```
+
+<h3>Iterator Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.iterator import Iterable, Iterator
+
+
+class Counter(Iterable):
+
+    def __init__(self, max):
+        self.count = 0
+        self.max = max
+
+    def __next__(self):
+        self.count += 1
+        if self.count > self.max:
+            raise StopIteration()
+        else:
+            return self.count - 1
+
+
+class CounterIterator(Iterator):
+
+    def __init__(self):
+        super().__init__(Counter(10))
+
+counter_iterator = CounterIterator()
+
+for count in counter_iterator:
+    print(count)  # 0, 1, 2, 3, ..., 9
+```
