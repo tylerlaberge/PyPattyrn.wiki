@@ -212,3 +212,41 @@ assert cat.name == 'jerry'
 cat.rollback(cat_memento)
 assert 'Tom' == cat.name
 ```
+
+<h3>Null Object Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.null import Null
+
+
+try:
+    Null()
+    Null('value')
+    Null('value', param='value')
+except:
+    raise AssertionError()
+
+null = Null()
+try:
+    null.foo = 'foo'
+    null.foo.bar = 'bar'
+except:
+    raise AssertionError()
+
+assert null == null()
+assert null == null('value')
+assert null == null('value', param='value')
+assert null == null.foo
+assert null == null.foo.bar
+assert null == null.foo.bar.method1()
+assert null == null.foo.bar.method1().method2('foo', bar='bar').attr3
+assert str(null) == ''
+assert repr(null) == ''
+assert bool(null) is False
+
+try:
+    del null.foo
+    del null.foo.bar
+except:
+    raise AssertionError()
+```
