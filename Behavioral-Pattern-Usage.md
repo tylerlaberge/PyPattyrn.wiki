@@ -140,3 +140,43 @@ counter_iterator = CounterIterator()
 for count in counter_iterator:
     print(count)  # 0, 1, 2, 3, ..., 9
 ```
+
+<h3>Mediator Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.mediator import Mediator
+
+class Dog(object):
+    sound = ''
+
+    def set_sound(self, sound):
+        self.sound = sound
+
+class Cat(object):
+    sound = ''
+
+    def set_sound(self, sound):
+        self.sound = sound
+
+dog = Dog()
+cat = Cat()
+
+mediator = Mediator()
+
+mediator.connect('set_dog_sound', dog.set_sound)
+mediator.connect('set_cat_sound', cat.set_sound)
+
+mediator.connect('set_sound', dog.set_sound)
+mediator.connect('set_sound', cat.set_sound)
+
+mediator.signal('set_sound', 'foo')
+
+assert 'foo' == dog.sound
+assert 'foo' == cat.sound
+
+mediator.signal('set_dog_sound', 'woof')
+mediator.signal('set_cat_sound', 'meow')
+
+assert 'woof' == dog.sound
+assert 'meow' == cat.sound
+```
