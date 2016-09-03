@@ -146,17 +146,20 @@ for count in counter_iterator:
 ```python
 from pypatterns.behavioral.mediator import Mediator
 
+
 class Dog(object):
     sound = ''
 
     def set_sound(self, sound):
         self.sound = sound
 
+
 class Cat(object):
     sound = ''
 
     def set_sound(self, sound):
         self.sound = sound
+
 
 dog = Dog()
 cat = Cat()
