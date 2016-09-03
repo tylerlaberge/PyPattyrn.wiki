@@ -182,4 +182,11 @@ mediator.signal('set_cat_sound', 'meow')
 
 assert 'woof' == dog.sound
 assert 'meow' == cat.sound
+
+mediator.disconnect('set_sound', dog.set_sound)
+
+mediator.signal('set_sound', 'bar')
+
+assert 'woof' == dog.sound
+assert 'bar' == cat.sound
 ```
