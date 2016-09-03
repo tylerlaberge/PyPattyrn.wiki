@@ -190,3 +190,25 @@ mediator.signal('set_sound', 'bar')
 assert 'woof' == dog.sound
 assert 'bar' == cat.sound
 ```
+
+<h3>Memento Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.memento import Originator
+
+
+class Cat(Originator):
+    def __init__(self, name):
+        self.name = name
+
+
+cat = Cat('Tom')
+assert cat.name == 'Tom'
+
+cat_memento = cat.commit()
+cat.name = 'jerry'
+assert cat.name == 'jerry'
+
+cat.rollback(cat_memento)
+assert 'Tom' == cat.name
+```
