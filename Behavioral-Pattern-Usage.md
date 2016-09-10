@@ -250,3 +250,62 @@ try:
 except:
     raise AssertionError()
 ```
+
+<h3>Observer Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.observer import Observable, Observer
+
+
+class ConcreteObservable(Observable):
+    _kinda_private_var = 'I am kinda private'
+    __private_var = 'I am more private'
+
+    def change_state(self, **kwargs):
+        for key, value in kwargs.items():
+            setattr(self, key, value)
+
+        self.notify()
+
+
+class ConcreteObserver(Observer):
+    updated_state = None
+
+    def update(self, **state):
+        self.updated_state = state
+
+
+observable = ConcreteObservable()
+observer_1 = ConcreteObserver()
+observer_2 = ConcreteObserver()
+observer_3 = ConcreteObserver()
+
+observable.attach(observer_1)
+observable.attach(observer_2)
+observable.attach(observer_3)
+
+observable.change_state(foo='foo', bar='bar')
+expected_state = {'foo': 'foo', 'bar': 'bar'}
+
+assert sorted(expected_state.keys()) == sorted(observer_1.updated_state.keys()) and \
+       sorted(expected_state.values()) == sorted(observer_1.updated_state.values())
+
+assert sorted(expected_state.keys()) == sorted(observer_2.updated_state.keys()) and \
+       sorted(expected_state.values()) == sorted(observer_2.updated_state.values())
+
+assert sorted(expected_state.keys()) == sorted(observer_3.updated_state.keys()) and \
+       sorted(expected_state.values()) == sorted(observer_3.updated_state.values())
+
+observable.detach(observer_1)
+observable.change_state(bar='foobar')
+expected_state_2 = {'foo': 'foo', 'bar': 'foobar'}
+
+assert sorted(expected_state_2.keys()) != sorted(observer_1.updated_state.keys()) or \
+       sorted(expected_state_2.values()) != sorted(observer_1.updated_state.values())
+
+assert sorted(expected_state_2.keys()) == sorted(observer_2.updated_state.keys()) and \
+       sorted(expected_state_2.values()) == sorted(observer_2.updated_state.values())
+
+assert sorted(expected_state_2.keys()) == sorted(observer_3.updated_state.keys()) and \
+       sorted(expected_state_2.values()) == sorted(observer_3.updated_state.values())
+```
