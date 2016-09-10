@@ -175,3 +175,24 @@ slow_class = SlowClass()
 assert (2, True) == slow_class.slow_function_true(2)
 assert (10, False) == slow_class.slow_function_false(10)
 ```
+
+<h3>Flyweight Pattern Usage</h3>
+
+```python
+from pypatterns.structural.flyweight import FlyweightMeta
+
+
+class Card(object, metaclass=FlyweightMeta):
+
+    def __init__(self, suit, value):
+        self.suit = suit
+        self.value = value
+
+
+three_of_spades = Card('Spade', 3)
+four_of_spades = Card('Spade', 4)
+three_of_spades_two = Card('Spade', 3)
+
+assert id(three_of_spades) == id(three_of_spades_two)
+assert id(three_of_spades) != id(four_of_spades)
+```
