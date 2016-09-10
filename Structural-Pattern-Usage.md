@@ -1,7 +1,7 @@
 <h3>Adapter Pattern Usage</h3>
 
 ```python
-from pypatterns.structural.adapter import Adapter
+from pypat.structural.adapter import Adapter
 
 
 class Dog(object):
@@ -62,7 +62,7 @@ else:
 <h3>Composite Pattern Usage</h3>
 
 ```python
-from pypatterns.structural.composite import Composite
+from pypat.structural.composite import Composite
 
 
 class Component(object):
@@ -119,7 +119,7 @@ assert not leaf_three.did_something
 
 ```python
 import time
-from pypatterns.structural.decorator import DecoratorSimple, DecoratorComplex, CallWrapper
+from pypat.structural.decorator import DecoratorSimple, DecoratorComplex, CallWrapper
 
 
 class TimeThis(DecoratorSimple):
@@ -179,7 +179,7 @@ assert (10, False) == slow_class.slow_function_false(10)
 <h3>Flyweight Pattern Usage</h3>
 
 ```python
-from pypatterns.structural.flyweight import FlyweightMeta
+from pypat.structural.flyweight import FlyweightMeta
 
 
 class Card(object, metaclass=FlyweightMeta):
