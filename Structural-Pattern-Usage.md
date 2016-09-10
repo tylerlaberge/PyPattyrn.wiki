@@ -58,3 +58,59 @@ except AttributeError:
 else:
     raise AssertionError()
 ```
+
+<h3>Composite Pattern Usage</h3>
+
+```python
+from pypatterns.structural.composite import Composite
+
+
+class Component(object):
+
+    def do_something(self):
+        pass
+
+
+class Leaf(Component):
+
+    def __init__(self):
+        self.did_something = False
+
+    def do_something(self):
+        self.did_something = True
+
+
+leaf_one = Leaf()
+leaf_two = Leaf()
+leaf_three = Leaf()
+
+composite_one = Composite(Component)
+composite_two = Composite(Component)
+composite_three = Composite(Component)
+
+composite_one.add_component(leaf_one)
+composite_two.add_component(leaf_two)
+composite_three.add_component(leaf_three)
+
+composite_two.add_component(composite_three)
+composite_one.add_component(composite_two)
+
+
+assert set() == {leaf_one, composite_two}.symmetric_difference(composite_one.components)
+assert set() == {leaf_two, composite_three}.symmetric_difference(composite_two.components)
+assert set() == {leaf_three}.symmetric_difference(composite_three.components)
+
+composite_two.remove_component(composite_three)
+
+assert set() == {leaf_two}.symmetric_difference(composite_two.components)
+
+assert not leaf_one.did_something
+assert not leaf_two.did_something
+assert not leaf_three.did_something
+
+composite_one.do_something()
+
+assert leaf_one.did_something
+assert leaf_two.did_something
+assert not leaf_three.did_something
+```
