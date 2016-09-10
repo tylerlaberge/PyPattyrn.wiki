@@ -114,3 +114,64 @@ assert leaf_one.did_something
 assert leaf_two.did_something
 assert not leaf_three.did_something
 ```
+
+<h3>Decorator Pattern Usage</h3>
+
+```python
+import time
+from pypatterns.structural.decorator import DecoratorSimple, DecoratorComplex, CallWrapper
+
+
+class TimeThis(DecoratorSimple):
+
+    def __call__(self, *args, **kwargs):
+        start = time.time()
+        result = self.func(*args, **kwargs)
+        end = time.time() - start
+        return result, end
+
+
+class SlowClass(object):
+
+    @TimeThis
+    def slow_function(self, n):
+        time.sleep(n)
+        return 'foo'
+
+slow_class = SlowClass()
+result = slow_class.slow_function(1)
+assert result[0] == 'foo'
+assert 1 <= result[1] <= 2
+
+
+class Alert(DecoratorComplex):
+
+    def __init__(self, alert_time):
+        self.alert_time = alert_time
+
+    @CallWrapper
+    def __call__(self, func, *args, **kwargs):
+        start = time.time()
+        return_val = func(*args, **kwargs)
+        end = time.time() - start
+        if end > self.alert_time:
+            return return_val, True
+        return return_val, False
+
+
+class SlowClass(object):
+
+    @Alert(1)
+    def slow_function_true(self, n):
+        time.sleep(n)
+        return n
+
+    @Alert(1)
+    def slow_function_false(self, n):
+        return n
+
+
+slow_class = SlowClass()
+assert (2, True) == slow_class.slow_function_true(2)
+assert (10, False) == slow_class.slow_function_false(10)
+```
