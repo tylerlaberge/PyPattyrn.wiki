@@ -309,3 +309,47 @@ assert sorted(expected_state_2.keys()) == sorted(observer_2.updated_state.keys()
 assert sorted(expected_state_2.keys()) == sorted(observer_3.updated_state.keys()) and \
        sorted(expected_state_2.values()) == sorted(observer_3.updated_state.values())
 ```
+
+<h3>Visitor Pattern Usage</h3>
+
+```python
+from pypatterns.behavioral.visitor import Visitee, Visitor
+
+
+class A(Visitee):
+    pass
+
+
+class B(A):
+    pass
+
+
+class C(B):
+    pass
+
+
+class D(Visitee):
+    pass
+
+
+class NodeVisitor(Visitor):
+    def generic_visit(self, node, *args, **kwargs):
+        return 'generic_visit ' + node.__class__.__name__
+
+    def visit_b(self, node, *args, **kwargs):
+        return 'visit_b ' + node.__class__.__name__
+
+    def visit_d(self, node, *args, **kwargs):
+        return 'visit_d {0} args: {1} kwargs: {2}'.format(node.__class__.__name__, args, kwargs)
+
+node_a = A()
+node_b = B()
+node_c = C()
+node_d = D()
+node_visitor = NodeVisitor()
+
+assert 'generic_visit A' == node_a.accept(node_visitor)
+assert 'visit_b B' == node_b.accept(node_visitor)
+assert 'visit_b C' == node_c.accept(node_visitor)
+assert "visit_d D args: ('foo', 'bar') kwargs: {'foobar':'foobar'}"
+```
