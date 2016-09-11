@@ -1,7 +1,7 @@
 <h3>Chain of Responsibility Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.chain import Chain, ChainLink
+from pypattyrn.behavioral.chain import Chain, ChainLink
 
 
 class ConcreteChainLinkThree(ChainLink):
@@ -59,7 +59,7 @@ assert "Fail" == chain.handle('handle_four')
 <h3>Command Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.command import Receiver, Command, Invoker
+from pypattyrn.behavioral.command import Receiver, Command, Invoker
 
 
 class Thermostat(Receiver):
@@ -113,7 +113,7 @@ assert "Temperature lowered by 5 degrees" == worker.undo()
 <h3>Iterator Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.iterator import Iterable, Iterator
+from pypattyrn.behavioral.iterator import Iterable, Iterator
 
 
 class Counter(Iterable):
@@ -144,7 +144,7 @@ for count in counter_iterator:
 <h3>Mediator Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.mediator import Mediator
+from pypattyrn.behavioral.mediator import Mediator
 
 
 class Dog(object):
@@ -194,7 +194,7 @@ assert 'bar' == cat.sound
 <h3>Memento Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.memento import Originator
+from pypattyrn.behavioral.memento import Originator
 
 
 class Cat(Originator):
@@ -216,7 +216,7 @@ assert 'Tom' == cat.name
 <h3>Null Object Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.null import Null
+from pypattyrn.behavioral.null import Null
 
 
 try:
@@ -254,7 +254,7 @@ except:
 <h3>Observer Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.observer import Observable, Observer
+from pypattyrn.behavioral.observer import Observable, Observer
 
 
 class ConcreteObservable(Observable):
@@ -313,7 +313,7 @@ assert sorted(expected_state_2.keys()) == sorted(observer_3.updated_state.keys()
 <h3>Visitor Pattern Usage</h3>
 
 ```python
-from pypat.behavioral.visitor import Visitee, Visitor
+from pypattyrn.behavioral.visitor import Visitee, Visitor
 
 
 class A(Visitee):
