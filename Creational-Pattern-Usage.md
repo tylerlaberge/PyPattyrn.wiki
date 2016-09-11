@@ -1,7 +1,7 @@
 <h3>Builder Pattern Usage</h3>
 
 ```python
-from pypat.creational.builder import Builder, Director
+from pypattyrn.creational.builder import Builder, Director
 
 
 class Building(object):  # The object being constructed.
@@ -69,7 +69,7 @@ print(repr(house))    #Floor: More than one | Size: Small
 <h3>Factory Pattern Usage</h3>
 
 ```python
-from pypat.creational.factory import Factory
+from pypattyrn.creational.factory import Factory
 
 
 class Cat(object):
@@ -107,7 +107,7 @@ dog.speak()  # 'woof'
 <h3>Abstract Factory Pattern Usage</h3>
 
 ```python
-from pypat.creational.factory import Factory, AbstractFactory
+from pypattyrn.creational.factory import Factory, AbstractFactory
 
 
 class Cat(object):
@@ -187,7 +187,7 @@ fly.fly()  # 'fly'
 <h3>Object Pool Pattern Usage</h3>
 
 ```python
-from pypat.creational.pool import Reusable, Pool
+from pypattyrn.creational.pool import Reusable, Pool
 
 
 class Dog(Reusable):
@@ -223,7 +223,7 @@ assert dog_one.sound == dog_four.sound
 <h3>Prototype Pattern Usage</h3>
 
 ```python
-from pypat.creational.prototype import Prototype
+from pypattyrn.creational.prototype import Prototype
 
 
 class Point(Prototype):
@@ -260,7 +260,7 @@ assert point_four.distance_to(point_three) == 0
 <h3>Singleton Pattern Usage</h3>
 
 ```python
-from pypat.creational.singleton import Singleton
+from pypattyrn.creational.singleton import Singleton
 
 
 class DummySingletonOne(object, metaclass=Singleton):
