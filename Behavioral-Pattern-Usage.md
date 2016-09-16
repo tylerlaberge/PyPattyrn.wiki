@@ -222,20 +222,20 @@ assert 'bar' == cat.sound
 from pypattyrn.behavioral.memento import Originator
 
 
-class Cat(Originator):
+class Cat(Originator): # This object is an Originator
     def __init__(self, name):
         self.name = name
 
 
-cat = Cat('Tom')
+cat = Cat('Tom') # Initialize a Cat with the name 'Tom'
 assert cat.name == 'Tom'
 
-cat_memento = cat.commit()
-cat.name = 'jerry'
+cat_memento = cat.commit() # Save the cats current state to a Memento object.
+cat.name = 'jerry' # Change the cats name to 'jerry'
 assert cat.name == 'jerry'
 
-cat.rollback(cat_memento)
-assert 'Tom' == cat.name
+cat.rollback(cat_memento) # Restore the cats state to the memento object we saved.
+assert 'Tom' == cat.name # The cats name was changed back to 'Tom' as expected.
 ```
 
 <h3>Null Object Pattern Usage</h3>
