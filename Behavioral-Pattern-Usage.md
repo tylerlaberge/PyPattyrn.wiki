@@ -288,35 +288,42 @@ except:
 from pypattyrn.behavioral.observer import Observable, Observer
 
 
-class ConcreteObservable(Observable):
+class ConcreteObservable(Observable): # This object is an Observable.
     _kinda_private_var = 'I am kinda private'
     __private_var = 'I am more private'
 
-    def change_state(self, **kwargs):
+    def change_state(self, **kwargs): # Some method to change this objects state and notify observers.
         for key, value in kwargs.items():
-            setattr(self, key, value)
+            setattr(self, key, value) # Change the objects state.
 
-        self.notify()
+        self.notify() # Notify all observers of the change in state.
+                      # Will call the update method of each attached observer with kwargs that come
+                      # from this objects __dict__ attribute, minus any private variables (starts with __ or _)
 
 
-class ConcreteObserver(Observer):
+class ConcreteObserver(Observer): # This object is an Observer.
     updated_state = None
 
-    def update(self, **state):
+    def update(self, **state): # Implement the update method. 
+                               # Called when an attached observable calls its notify method.
         self.updated_state = state
 
 
-observable = ConcreteObservable()
-observer_1 = ConcreteObserver()
+observable = ConcreteObservable() # Create an Observable
+observer_1 = ConcreteObserver() # Create Observers
 observer_2 = ConcreteObserver()
 observer_3 = ConcreteObserver()
 
-observable.attach(observer_1)
+observable.attach(observer_1) # Attach each of the Observers to the Observable
 observable.attach(observer_2)
 observable.attach(observer_3)
 
-observable.change_state(foo='foo', bar='bar')
-expected_state = {'foo': 'foo', 'bar': 'bar'}
+observable.change_state(foo='foo', bar='bar') # Change the Observable's state.
+                                              # Also calls notify which will call each Observers update method.
+
+expected_state = {'foo': 'foo', 'bar': 'bar'} 
+
+# Make sure each Observers state was changed accordingly when the notify method was called by the Observable.
 
 assert sorted(expected_state.keys()) == sorted(observer_1.updated_state.keys()) and \
        sorted(expected_state.values()) == sorted(observer_1.updated_state.values())
@@ -327,9 +334,12 @@ assert sorted(expected_state.keys()) == sorted(observer_2.updated_state.keys()) 
 assert sorted(expected_state.keys()) == sorted(observer_3.updated_state.keys()) and \
        sorted(expected_state.values()) == sorted(observer_3.updated_state.values())
 
-observable.detach(observer_1)
-observable.change_state(bar='foobar')
+observable.detach(observer_1) # Detach Observer 1 from the Observable
+observable.change_state(bar='foobar') # Change the Observables state.
 expected_state_2 = {'foo': 'foo', 'bar': 'foobar'}
+
+# Make sure each Observers state was changed accordingly when notify was called by the Observable,
+# Except for observer_1 because we detached that Observer from the Observable.
 
 assert sorted(expected_state_2.keys()) != sorted(observer_1.updated_state.keys()) or \
        sorted(expected_state_2.values()) != sorted(observer_1.updated_state.values())
