@@ -243,7 +243,7 @@ assert 'Tom' == cat.name # The cats name was changed back to 'Tom' as expected.
 ```python
 from pypattyrn.behavioral.null import Null
 
-
+# You can initialize a Null object with any parameters.
 try:
     Null()
     Null('value')
@@ -252,11 +252,15 @@ except:
     raise AssertionError()
 
 null = Null()
+
+# Attempting to set parameters won't do anything and won't error
 try:
-    null.foo = 'foo'
+    null.foo = 'foo' 
     null.foo.bar = 'bar'
 except:
     raise AssertionError()
+
+# Calling on a null object in any way will just return that null object.
 
 assert null == null()
 assert null == null('value')
@@ -265,12 +269,14 @@ assert null == null.foo
 assert null == null.foo.bar
 assert null == null.foo.bar.method1()
 assert null == null.foo.bar.method1().method2('foo', bar='bar').attr3
-assert str(null) == ''
-assert repr(null) == ''
-assert bool(null) is False
 
+assert str(null) == '' # Null objects string representation is the empty string.
+assert repr(null) == '' # Null objects repr is the empty string.
+assert bool(null) is False # Null object evaluates to False as a boolean.
+
+# Trying to delete attributes doesnt do anything and won't error.
 try:
-    del null.foo
+    del null.foo 
     del null.foo.bar
 except:
     raise AssertionError()
