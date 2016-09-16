@@ -357,40 +357,54 @@ assert sorted(expected_state_2.keys()) == sorted(observer_3.updated_state.keys()
 from pypattyrn.behavioral.visitor import Visitee, Visitor
 
 
-class A(Visitee):
+class A(Visitee): # This object is a Visitee
     pass
 
 
-class B(A):
+class B(A): # This object is an A, which also makes this a Visitee.
     pass
 
 
-class C(B):
+class C(B): # This object is a B, which also makes this a Visitee.
     pass
 
 
-class D(Visitee):
+class D(Visitee): # This object is a Visitee
     pass
 
 
-class NodeVisitor(Visitor):
-    def generic_visit(self, node, *args, **kwargs):
+class NodeVisitor(Visitor): # This object is a Visitor
+
+    def generic_visit(self, node, *args, **kwargs): # Implement the generic visit method.
+                                                    # This is called when there is no visit_ method
+                                                    # implemented for a particular visitee.
+
         return 'generic_visit ' + node.__class__.__name__
 
-    def visit_b(self, node, *args, **kwargs):
+    def visit_b(self, node, *args, **kwargs): # Called when this object visits a Visitee of class 'B'.
         return 'visit_b ' + node.__class__.__name__
 
-    def visit_d(self, node, *args, **kwargs):
+    def visit_d(self, node, *args, **kwargs): # Called when this object visits a Visitee of class 'D'.
         return 'visit_d {0} args: {1} kwargs: {2}'.format(node.__class__.__name__, args, kwargs)
 
+# Create Visitee's
 node_a = A()
 node_b = B()
 node_c = C()
 node_d = D()
+
+# Create Visitor
 node_visitor = NodeVisitor()
 
-assert 'generic_visit A' == node_a.accept(node_visitor)
-assert 'visit_b B' == node_b.accept(node_visitor)
-assert 'visit_b C' == node_c.accept(node_visitor)
-assert "visit_d D args: ('foo', 'bar') kwargs: {'foobar':'foobar'}"
+assert 'generic_visit A' == node_a.accept(node_visitor) # Visit node_a with the Visitor.
+                                                        # Since the visitor does not have a visit_a method,
+                                                        # generic_visit is called.
+assert 'visit_b B' == node_b.accept(node_visitor) # Visit node_b with the Visitor.
+                                                  # Calls the visitors visit_b method.
+assert 'visit_b C' == node_c.accept(node_visitor) # Visit node_c with the Visitor.
+                                                  # Even though the visitor does not have a visit_c method, 
+                                                  # since node_c inherits B, the Visitors visit_b method is called.
+
+assert "visit_d D args: ('foo', 'bar') kwargs: {'foobar':'foobar'}" == node_d.accept(node_visitor) # Visit node_d with the Visitor.
+                                                                                                   # Calles the visitors visit_d method.
 ```
