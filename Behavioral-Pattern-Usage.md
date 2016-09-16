@@ -71,7 +71,8 @@ assert "Fail" == chain.handle('handle_four')
 from pypattyrn.behavioral.command import Receiver, Command, Invoker
 
 
-class Thermostat(Receiver):
+class Thermostat(Receiver): # This object is a Receiver. 
+                            # Contains methods for commands to use.
 
     def raise_temp(self, amount):
         return "Temperature raised by {0} degrees".format(amount)
@@ -80,43 +81,52 @@ class Thermostat(Receiver):
         return "Temperature lowered by {0} degrees".format(amount)
 
 
-class RaiseTempCommand(Command):
+class RaiseTempCommand(Command): # This object is a Command.
 
-    def __init__(self, receiver, amount=5):
+    def __init__(self, receiver, amount=5): # Override init to include a temperature amount argument.
         super().__init__(receiver)
         self.amount = amount
 
-    def execute(self):
-        return self._receiver.action('raise_temp', self.amount)
+    def execute(self): # Implement the execute method.
+        return self._receiver.action('raise_temp', self.amount) # Call on the Receiver's action method  with 
+                                                                # the name of the method to call and args.
+                                                                # (Raises the temperature by 5 degrees.)
 
-    def unexecute(self):
-        return self._receiver.action('lower_temp', self.amount)
+    def unexecute(self): # Implement the unexecute method.
+        return self._receiver.action('lower_temp', self.amount) # Calls on the Receiver to lower 
+                                                                # the temperature by 5 degrees.
+                                                     
 
-
-class LowerTempCommand(Command):
+class LowerTempCommand(Command): # This object is a Command.
  
    def __init__(self, receiver, amount=5):
         super().__init__(receiver)
         self.amount = amount
 
     def execute(self):
-        return self._receiver.action('lower_temp', self.amount)
+        return self._receiver.action('lower_temp', self.amount) # Call on the receiver to lower the
+                                                                # temperature by 5 degrees.
 
     def unexecute(self):
-        return self._receiver.action('raise_temp', self.amount)
+        return self._receiver.action('raise_temp', self.amount) # Call on the receiver to raise the 
+                                                                # temperature by 5 degrees.
 
 
-class Worker(Invoker):
-    def __init__(self):
-        super().__init__([LowerTempCommand, RaiseTempCommand])
+class Worker(Invoker): # This object is the Invoker
+
+    def __init__(self): # Override init to initialize an Invoker with Commands to accept.
+        super().__init__([LowerTempCommand, RaiseTempCommand]) # Initialize the Invoker with the
+                                                               # LowerTempCommand and RaiseTempCommand classes.
 
 
-thermostat = Thermostat()
-worker = Worker()
+thermostat = Thermostat() # Create a Receiver.
+worker = Worker() # Create an Invoker.
 
-assert "Temperature lowered by 5 degrees" == worker.execute(LowerTempCommand(thermostat))
-assert "Temperature raised by 5 degrees" == worker.execute(RaiseTempCommand(thermostat))
-assert "Temperature lowered by 5 degrees" == worker.undo()
+assert "Temperature lowered by 5 degrees" == worker.execute(LowerTempCommand(thermostat)) # Have the Invoker execute a LowerTempCommand
+                                                                                          # which uses the thermostat Receiver.
+assert "Temperature raised by 5 degrees" == worker.execute(RaiseTempCommand(thermostat)) # Have the Invoker execute a RaiseTempCommand
+                                                                                          # which uses the thermostat Receiver.
+assert "Temperature lowered by 5 degrees" == worker.undo() # Undo the previous command (Calls the RaiseTempCommand unexecute method.)
 ```
 
 <h3>Iterator Pattern Usage</h3>
