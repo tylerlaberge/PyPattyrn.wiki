@@ -4,47 +4,56 @@
 from pypattyrn.behavioral.chain import Chain, ChainLink
 
 
-class ConcreteChainLinkThree(ChainLink):
+class ConcreteChainLinkThree(ChainLink): # This object is a ChainLink
 
-    def handle(self, request):
+    def handle(self, request): # Implement the handle method.
         if request == 'handle_three':
             return "Handled in chain link three"
         else:
-            return self.successor_handle(request)
+            return self.successor_handle(request) # If this ChainLink can't handle the request, 
+                                                  # ask its successor to handle it. 
+                                                  # (Has no successor so will raise AttributeError)
+                                                  # (This exception is caught and will call a Chains fail method)
 
 
-class ConcreteChainLinkTwo(ChainLink):
+class ConcreteChainLinkTwo(ChainLink): # This object is a ChainLink
 
-    def __init__(self):
-        super().__init__()
-        self.set_successor(ConcreteChainLinkThree())
+    def __init__(self): # Override init to set a successor on initialization.
+        super().__init__() # first call ChainLinks init
+        self.set_successor(ConcreteChainLinkThree()) # Set the successor of this chain link 
+                                                     # to a ConcreteChainLinkThree instance.
 
-    def handle(self, request):
+    def handle(self, request): # Implement the handle method.
         if request == 'handle_two':
             return "Handled in chain link two"
         else:
-            return self.successor_handle(request)
+            return self.successor_handle(request) # If this ChainLink can't handle a request 
+                                                  # ask its successor to handle it 
+                                                  # (the ConcreteChainLinkThree instance).
 
 
-class ConcreteChainLinkOne(ChainLink):
+class ConcreteChainLinkOne(ChainLink): # This object is a ChainLink
 
-    def __init__(self):
+    def __init__(self): 
         super().__init__()
-        self.set_successor(ConcreteChainLinkTwo())
+        self.set_successor(ConcreteChainLinkTwo()) # Set the successor of this ChainLink
+                                                   # to a ConcreteChainLinkTwo instance.
 
-    def handle(self, request):
+    def handle(self, request): # Implement the handle method.
         if request == 'handle_one':
             return "Handled in chain link one"
         else:
-            return self.successor_handle(request)
+            return self.successor_handle(request) # If this ChainLink can't handle a request 
+                                                  # ask its successor to handle it 
+                                                  # (the ConcreteChainLinkTwo instance).
 
+class ConcreteChain(Chain): # This object is a Chain
 
-class ConcreteChain(Chain):
+    def __init__(self): # Override init to initialize a Chain with the starting chain link.
+        super().__init__(ConcreteChainLinkOne()) # Initialize this Chain with a start chain link.
+                                                 # (a ConcreteChainLinkOne instance)
 
-    def __init__(self):
-        super().__init__(ConcreteChainLinkOne())
-
-    def fail(self):
+    def fail(self): # Implement the fail method, this is called if no chain links could handle a request.
         return 'Fail'
 
 
