@@ -405,6 +405,8 @@ assert 'visit_b C' == node_c.accept(node_visitor) # Visit node_c with the Visito
                                                   # Even though the visitor does not have a visit_c method, 
                                                   # since node_c inherits B, the Visitors visit_b method is called.
 
-assert "visit_d D args: ('foo', 'bar') kwargs: {'foobar':'foobar'}" == node_d.accept(node_visitor) # Visit node_d with the Visitor.
-                                                                                                   # Calles the visitors visit_d method.
+# Visit node_d with the Visitor. Calls the visitors visit_d method.
+assert "visit_d D args: ('foo', 'bar') kwargs: {'foobar': 'foobar'}" == node_d.accept(node_visitor,
+                                                                                      'foo', 'bar',
+                                                                                      foobar='foobar')
 ```
