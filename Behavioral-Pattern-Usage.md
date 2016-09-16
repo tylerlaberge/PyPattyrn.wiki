@@ -135,28 +135,28 @@ assert "Temperature lowered by 5 degrees" == worker.undo() # Undo the previous c
 from pypattyrn.behavioral.iterator import Iterable, Iterator
 
 
-class Counter(Iterable):
+class Counter(Iterable): # This object is an Iterable
 
     def __init__(self, max):
         self.count = 0
         self.max = max
 
-    def __next__(self):
-        self.count += 1
+    def __next__(self): # Implement the __next__ method.
+        self.count += 1 # Increment the count
         if self.count > self.max:
-            raise StopIteration()
+            raise StopIteration() # make sure to raise StopIteration at the appropriate time.
         else:
-            return self.count - 1
+            return self.count - 1 # Return the count
 
 
-class CounterIterator(Iterator):
+class CounterIterator(Iterator): # This object is an Iterator
 
-    def __init__(self):
-        super().__init__(Counter(10))
+    def __init__(self): # Override init to initialize an Iterator with the Counter object.
+        super().__init__(Counter(10)) # Initialize the iterator with a Counter that goes to 10.
 
-counter_iterator = CounterIterator()
+counter_iterator = CounterIterator() # Create a CounterIterator.
 
-for count in counter_iterator:
+for count in counter_iterator: # You can loop through it how you would expect.
     print(count)  # 0, 1, 2, 3, ..., 9
 ```
 
